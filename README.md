@@ -29,7 +29,7 @@ The order data is a small, made-up dictionary that stands in for a database.
 tool-calling-llm/
 ├── main.py            # the tool-calling loop
 ├── tools.py           # lookup function and tool schema
-├── orders.py          # mock order data
+├── order.py          # mock order data
 ├── test_tools.py      # tests
 ├── requirements.txt
 ├── README.md
