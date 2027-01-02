@@ -3,6 +3,10 @@ import unittest
 
 from tools import lookup_order_status
 
+from tools import classify_ticket_category
+
+from tools import check_refund_eligibility
+
 
 class TestLookupOrderStatus(unittest.TestCase):
 
@@ -58,5 +62,57 @@ class TestLookupOrderStatus(unittest.TestCase):
         self.assertFalse(result["success"])
 
 
+class TestRefundEligibility(unittest.TestCase):
+
+    def test_delivered_order_eligible(self):
+        result = check_refund_eligibility("A125")
+        self.assertTrue(result["success"])
+        self.assertTrue(result["eligible"])
+
+    def test_shipped_order_not_eligible(self):
+        result = check_refund_eligibility("A123")
+        self.assertTrue(result["success"])
+        self.assertFalse(result["eligible"])
+
+    def test_processing_order_not_eligible(self):
+        result = check_refund_eligibility("A124")
+        self.assertTrue(result["success"])
+        self.assertFalse(result["eligible"])
+
+    def test_unknown_order(self):
+        result = check_refund_eligibility("A999")
+        self.assertFalse(result["success"])
+
+    def test_empty_order_id(self):
+        result = check_refund_eligibility("")
+        self.assertFalse(result["success"])
+
+    def test_integer_order_id(self):
+        result = check_refund_eligibility(123)
+        self.assertFalse(result["success"])
+
+class TestClassifyTicketCategory(unittest.TestCase):
+
+    def test_bug_category(self):
+        result = classify_ticket_category("My application crashes")
+        self.assertEqual(result["category"], "bug")
+
+    def test_billing_category(self):
+        result = classify_ticket_category("I want a refund")
+        self.assertEqual(result["category"], "billing")
+
+    def test_shipping_category(self):
+        result = classify_ticket_category("My package has not arrived")
+        self.assertEqual(result["category"], "shipping")
+
+    def test_other_category(self):
+        result = classify_ticket_category("Please check my account")
+        self.assertEqual(result["category"], "other")
+
+    def test_billing_priority_over_shipping(self):
+        result = classify_ticket_category(
+            "My order was delivered but I want a refund"
+        )
+        self.assertEqual(result["category"], "billing")
 if __name__ == "__main__":
     unittest.main()

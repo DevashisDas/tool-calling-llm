@@ -1,0 +1,87 @@
+
+[
+  {
+    "ticket_id": "T001",
+    "subject": "Order has not arrived",
+    "body": "I ordered a laptop several days ago, but it has not arrived yet. Please check my delivery.",
+    "customer_email": "alex@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T002",
+    "subject": "Refund request",
+    "body": "I received my keyboard and want to request a refund.",
+    "customer_email": "sarah@example.com",
+    "order_id": "A125"
+  },
+  {
+    "ticket_id": "T003",
+    "subject": "Payment charged twice",
+    "body": "My credit card was charged twice for the same purchase.",
+    "customer_email": "john@example.com",
+    "order_id": "A124"
+  },
+  {
+    "ticket_id": "T004",
+    "subject": "Application crashes",
+    "body": "The mobile application crashes whenever I try to open my order history.",
+    "customer_email": "emma@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T005",
+    "subject": "Where is my package?",
+    "body": "My package is still showing as shipped. Can you tell me its current status?",
+    "customer_email": "mike@example.com",
+    "order_id": "A127"
+  },
+  {
+    "ticket_id": "T006",
+    "subject": "Wrong invoice amount",
+    "body": "The invoice shows an amount higher than what I paid. Please investigate this billing issue.",
+    "customer_email": "olivia@example.com",
+    "order_id": "A126"
+  },
+  {
+    "ticket_id": "T007",
+    "subject": "Login problem",
+    "body": "I cannot log into my account even after resetting my password.",
+    "customer_email": "noah@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T008",
+    "subject": "Delivered but not received",
+    "body": "My order says delivered, but I never received it. Please check the delivery status and tell me whether I can request a refund.",
+    "customer_email": "ava@example.com",
+    "order_id": "A125"
+  },
+  {
+    "ticket_id": "T009",
+    "subject": "Cancel my order",
+    "body": "I want to cancel my order because I no longer need the product.",
+    "customer_email": "liam@example.com",
+    "order_id": "A128"
+  },
+  {
+    "ticket_id": "T010",
+    "subject": "Website error",
+    "body": "The checkout page displays an unexpected error when I click the payment button.",
+    "customer_email": "mia@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T011",
+    "subject": "Refund not received",
+    "body": "My refund has not appeared in my bank account. Please check the refund status.",
+    "customer_email": "ethan@example.com",
+    "order_id": "A125"
+  },
+  {
+    "ticket_id": "T012",
+    "subject": "General product question",
+    "body": "Can you tell me more about your product warranty and customer support service?",
+    "customer_email": "sophia@example.com",
+    "order_id": null
+  }
+]
